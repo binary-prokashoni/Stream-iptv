@@ -189,6 +189,73 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;ove
 .cat-filter-btns{display:none;}
 .cat-filter-btn{display:none;}
 
+/* FETCH PLAYLIST PAGE */
+#fetchOverlay{position:fixed;inset:0;background:var(--bg);z-index:3000;display:none;overflow-y:auto;padding-top:var(--sat);padding-bottom:var(--sab);}
+#fetchOverlay.entering{animation:slideUp .35s cubic-bezier(0.16,1,0.3,1) both;}
+.fetcher-wrap{max-width:640px;margin:0 auto;padding:24px 20px 80px;}
+.fetcher-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.fetcher-title{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;margin-left:6px;}
+.fetcher-close{width:34px;height:34px;border-radius:99px;background:var(--surf2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;color:var(--tmid);font-size:13px;cursor:pointer;transition:background .2s,color .2s;}
+.fetcher-close:hover{background:var(--surf3);color:var(--text);}
+
+.fetcher-url-card{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:18px;}
+.fetcher-url-row{display:flex;gap:8px;align-items:center;}
+.fetcher-url-in{flex:1;background:var(--surf2);border:1px solid var(--bd);border-radius:var(--rsm);padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.fetcher-url-in:focus{border-color:var(--acc);}
+.fetcher-fetch-btn{background:var(--acc);color:#fff;border:none;border-radius:var(--rsm);padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s;}
+.fetcher-fetch-btn:hover{background:#4a48c8;}
+.fetcher-fetch-btn:active{transform:scale(.97);}
+.fetcher-fetch-btn:disabled{opacity:.6;cursor:not-allowed;}
+
+.fetcher-section{margin-top:22px;}
+.fetcher-sec-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--tdim);margin-bottom:10px;padding-left:2px;display:flex;align-items:center;gap:7px;}
+.fetcher-sec-label i{color:var(--acc2);}
+
+/* Tree: country > category > channel */
+.fetcher-tree{display:flex;flex-direction:column;gap:10px;}
+.fetcher-country{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.fetcher-country-head{display:flex;align-items:justify;justify-content:space-between;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--bd);background:var(--surf2);user-select:none;}
+.fetcher-country-head.collapsed .fetcher-country-body{display:none;}
+.fetcher-country-name{font-weight:700;font-size:13px;color:var(--text);display:flex;align-items:center;gap:8px;}
+.fetcher-country-toggle{font-size:12px;color:var(--acc2);}
+.fetcher-country-body{padding:0 16px 12px;display:flex;flex-direction:column;gap:8px;}
+.fetcher-category{background:var(--surf2);border:1px solid var(--bd);border-radius:var(--rsm);overflow:hidden;transition:background .15s;}
+.fetcher-category:hover{background:var(--surf3);}
+.fetcher-category-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer;user-select:none;}
+.fetcher-category-name{font-weight:600;font-size:12.5px;color:var(--tmid);flex:1;}
+.fetcher-category-toggle{font-size:11px;color:var(--tdim);margin-left:8px;}
+.fetcher-category-body{padding:0 14px 10px;display:none;flex-direction:column;gap:6px;}
+.fetcher-category.open .fetcher-category-body{display:flex;}
+.fetcher-category.open .fetcher-category-name{color:var(--acc2);font-weight:700;}
+.fetcher-category.open .fetcher-category-toggle{transform:rotate(180deg);color:var(--acc2);}
+
+.fetcher-channel{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--rsm);cursor:pointer;background:transparent;border:1px solid transparent;transition:background .15s;}
+.fetcher-channel:hover{background:rgba(255,255,255,.03);}
+.fetcher-channel input{width:18px;height:18px;accent-color:var(--acc);flex-shrink:0;margin-top:1px;}
+.fetcher-channel-name{font-size:12.5px;flex:1;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fetcher-channel-url{font-size:10px;color:var(--tdim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px;}
+
+.fetcher-footer{display:flex;gap:10px;margin-top:24px;flex-shrink:0;}
+.fetcher-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:99px;padding:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s,transform .1s;}
+.fetcher-btn.cancel{background:var(--surf2);color:var(--tmid);border:1px solid var(--bd2);}
+.fetcher-btn.cancel:hover{background:var(--surf3);color:var(--text);}
+.fetcher-btn.load{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;}
+.fetcher-btn.load:hover{background:linear-gradient(135deg,#4a48c8,#9b7bf2);}
+.fetcher-btn:active{transform:scale(.97);}
+.fetcher-btn:disabled{opacity:.65;cursor:not-allowed;}
+
+.fetcher-empty{text-align:center;padding:40px 20px;color:var(--tdim);}
+.fetcher-empty i{font-size:34px;display:block;margin-bottom:12px;opacity:.3;}
+.fetcher-empty p{font-size:14px;}
+.fetcher-empty .fetcher-btn{margin-top:16px;}
+
+/* PL URL input button (row with fetch) */
+.pl-url-row{display:flex;align-items:center;gap:8px;}
+.pl-url-row .pl-input{flex:1;margin-bottom:0;}
+.pl-fetch-btn{width:38px;height:38px;border-radius:var(--rsm);background:var(--acc);color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex-shrink:0;transition:background .2s;}
+.pl-fetch-btn:hover{background:#4a48c8;}
+.pl-fetch-btn:active{transform:scale(.97);}
+
 /* BOTTOM NAV BAR */
 #bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:1100;background:rgba(10,10,20,0.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--bd2);padding-bottom:var(--sab);padding-left:var(--sal);padding-right:var(--sar);}
 .bn-row{display:flex;align-items:stretch;height:62px;}
@@ -460,11 +527,43 @@ video{width:100%;height:100%;object-fit:contain;display:none;position:relative;z
     <div class="sec-label"><i class="fas fa-plus-circle"></i> Add New Playlist</div>
     <div class="pl-add-card">
       <input class="pl-input" id="plNameIn" placeholder="Name (optional — auto-detected from URL)" type="text">
-      <input class="pl-input" id="plUrlIn" placeholder="M3U URL (https://...)" type="url" style="margin-bottom:0;">
+      <div class="pl-url-row">
+        <input class="pl-input" id="plUrlIn" placeholder="M3U URL (https://...)" type="url">
+        <button class="pl-fetch-btn" id="plFetchBtn" title="Fetch Playlist" onclick="openFetchPage()"><i class="fas fa-download"></i></button>
+      </div>
       <button class="pl-add-btn" onclick="addPlaylist()" style="margin-top:10px;"><i class="fas fa-plus"></i> Add Playlist</button>
     </div>
     <div class="sec-label"><i class="fas fa-layer-group"></i> My Playlists</div>
     <div class="pl-list" id="plList"></div>
+  </div>
+</div>
+
+<!-- FETCH PLAYLIST PAGE -->
+<div id="fetchOverlay" onclick="if(event.target===this)closeFetchPage()">
+  <div class="fetcher-wrap">
+    <div class="fetcher-head">
+      <div class="fetcher-close" onclick="closeFetchPage()"><i class="fas fa-arrow-left"></i></div>
+      <div class="fetcher-title">Fetch Playlist</div>
+      <div style="width:34px;"></div>
+    </div>
+
+    <div class="fetcher-url-card">
+      <div class="fetcher-url-row">
+        <input class="fetcher-url-in" id="fetcherUrlIn" placeholder="M3U URL (https://...)" type="url">
+        <button class="fetcher-fetch-btn" id="fetcherFetchBtn" onclick="fetchPlaylistChannels()"><i class="fas fa-download"></i> Fetch</button>
+      </div>
+      <div id="fetcherMsg" style="margin-top:8px;font-size:12px;color:var(--tmid);min-height:16px;"></div>
+    </div>
+
+    <div class="fetcher-section" id="fetcherTreeSection" style="display:none;">
+      <div class="fetcher-sec-label"><i class="fas fa-layer-group"></i> Select Channels</div>
+      <div class="fetcher-tree" id="fetcherTree"></div>
+    </div>
+
+    <div class="fetcher-footer">
+      <button class="fetcher-btn cancel" onclick="closeFetchPage()"><i class="fas fa-times"></i> Cancel</button>
+      <button class="fetcher-btn load" id="fetcherLoadBtn" onclick="loadSelectedChannels()" disabled><i class="fas fa-check"></i> Load Selected</button>
+    </div>
   </div>
 </div>
 
@@ -641,7 +740,7 @@ function dismissOnboard(){ localStorage.setItem('obDone','1'); const el=document
 
 /* DROPDOWN */
 function toggleInfoMenu(e){ e.stopPropagation(); document.getElementById('infoDd').classList.toggle('open'); }
-document.addEventListener('click',()=>document.getElementById('infoDd').classList.remove('open'));
+document.addEventListener('click',()=>{document.getElementById('infoDd').classList.remove('open');});
 
 /* ABOUT */
 function openAbout(){ document.getElementById('infoDd').classList.remove('open'); const el=document.getElementById('aboutOverlay'); el.style.display='block';el.classList.add('entering');el.addEventListener('animationend',()=>el.classList.remove('entering'),{once:true});el.scrollTop=0;document.body.style.overflow='hidden'; }
@@ -657,6 +756,209 @@ function savePl(){ localStorage.setItem('userPlaylists',JSON.stringify(playlists
 
 function openPlSettings(){ document.getElementById('infoDd').classList.remove('open'); const el=document.getElementById('plOverlay'); el.style.display='block';el.classList.add('entering');el.addEventListener('animationend',()=>el.classList.remove('entering'),{once:true});el.scrollTop=0;document.body.style.overflow='hidden'; renderPlList(); }
 function closePlSettings(){ document.getElementById('plOverlay').style.display='none'; document.body.style.overflow=''; }
+
+/* FETCH PLAYLIST PAGE */
+let fetchedChannels=[];       // all parsed channels from fetched m3u
+let fetchedTree=[];           // [{country, categories:[{cat, channels:[...]}]}]
+let selectedChannelUrls=new Set(); // urls user picked
+
+function openFetchPage(){
+  document.getElementById('infoDd').classList.remove('open');
+  const el=document.getElementById('fetchOverlay');
+  el.style.display='block'; el.classList.add('entering');
+  el.addEventListener('animationend',()=>el.classList.remove('entering'),{once:true});
+  el.scrollTop=0;
+  document.body.style.overflow='hidden';
+  // prefill with current url if present
+  const cur=document.getElementById('plUrlIn').value.trim();
+  if(cur) document.getElementById('fetcherUrlIn').value=cur;
+  document.getElementById('fetcherTreeSection').style.display='none';
+  document.getElementById('fetcherTree').innerHTML='';
+  document.getElementById('fetcherMsg').textContent='';
+  document.getElementById('fetcherLoadBtn').disabled=true;
+  selectedChannelUrls=new Set();
+}
+
+function closeFetchPage(){
+  document.getElementById('fetchOverlay').style.display='none';
+  document.body.style.overflow='';
+  fetchedChannels=[]; fetchedTree=[]; selectedChannelUrls=new Set();
+}
+
+async function fetchPlaylistChannels(){
+  const url=document.getElementById('fetcherUrlIn').value.trim();
+  if(!url||!url.startsWith('http')){ toast('Please enter a valid M3U URL.','error'); return; }
+  const btn=document.getElementById('fetcherFetchBtn');
+  const loadBtn=document.getElementById('fetcherLoadBtn');
+  const msg=document.getElementById('fetcherMsg');
+  const treeSec=document.getElementById('fetcherTreeSection');
+  const treeEl=document.getElementById('fetcherTree');
+  btn.disabled=true; btn.innerHTML='<i class="fas fa-circle-notch fa-spin"></i> Fetching…';
+  loadBtn.disabled=true;
+  treeSec.style.display='none';
+  treeEl.innerHTML='';
+  msg.textContent='';
+  selectedChannelUrls=new Set();
+
+  try{
+    showProg('Fetching playlist…',10);
+    const apiUrl=url?`/api/get-channels?url=${encodeURIComponent(url)}`:'/api/get-channels';
+    const res=await fetch(apiUrl);
+    if(!res.ok) throw new Error(res.status);
+    const {channels:list}=await res.json();
+    showProg('Parsing channels…',50);
+    const parsed=list.map((c,i)=>({...c,id:i+1,cat:getCat(c)}));
+    fetchedChannels=parsed;
+    buildFetcherTree(parsed);
+    renderFetcherTree();
+    treeSec.style.display='block';
+    msg.textContent=`${parsed.length} channel${parsed.length!==1?'s':''} found`;
+    toast(`${parsed.length} channel loaded from playlist`,'info');
+  }catch(e){
+    console.error(e);
+    msg.textContent='Failed to fetch playlist. Check URL and try again.';
+    toast('Failed to fetch playlist','error');
+  }finally{
+    showProg('',100);
+    setTimeout(hideProg,400);
+    btn.disabled=false; btn.innerHTML='<i class="fas fa-download"></i> Fetch';
+  }
+}
+
+function buildFetcherTree(parsed){
+  // group by country using existing COUNTRIES keys
+  const countryMap=new Map();
+  const otherCountry={name:'Other',flag:'🌐',keys:[]};
+  for(const ch of parsed){
+    const txt=(ch.name+' '+(ch.group||'')).toLowerCase();
+    let matchedCode=null;
+    for(const c of COUNTRIES){
+      if(c.code==='world') continue;
+      if(c.keys.some(k=>txt.includes(k))){ matchedCode=c.code; break; }
+    }
+    const cInfo=matchedCode?COUNTRIES.find(c=>c.code===matchedCode):otherCountry;
+    if(!countryMap.has(cInfo.name)) countryMap.set(cInfo.name,{flag:cInfo.flag||'🌐',cats:new Map()});
+    const entry=countryMap.get(cInfo.name);
+    const catId=ch.cat||'other';
+    if(!entry.cats.has(catId)){
+      const catInfo=CATS.find(c=>c.id===catId)||{id:'other',label:'Other',icon:'fa-ellipsis'};
+      entry.cats.set(catId,{label:catInfo.label,icon:catInfo.icon,channels:[]});
+    }
+    entry.cats.get(catId).channels.push(ch);
+  }
+  // convert to array sorted by country name
+  fetchedTree=[...countryMap.entries()].map(([name,{flag,cats}])=>({
+    country:name,flag,
+    categories:[...cats.entries()].map(([cid,cinfo])=>({id:cid,...cinfo}))
+  }).sort((a,b)=>a.country.localeCompare(b.country)));
+}
+
+function renderFetcherTree(){
+  const el=document.getElementById('fetcherTree');
+  if(!fetchedTree.length){ el.innerHTML='<div class="fetcher-empty"><i class="fas fa-info-circle"></i><p>No channels found</p></div>'; return; }
+  let html='';
+  for(const country of fetchedTree){
+    const catOpen = country.categories.length===1;
+    html+=`<div class="fetcher-country">
+      <div class="fetcher-country-head" onclick="toggleFetcherCountry('${escHtml(country.country)}')">
+        <div class="fetcher-country-name"><span class="country-flag" style="font-size:18px;">${country.flag}</span>${escHtml(country.country)}</div>
+        <div class="fetcher-country-toggle" id="fetcherCountryToggle_${escHtml(country.country)}">▾</div>
+      </div>
+      <div class="fetcher-country-body ${catOpen?'':'collapsed'}" id="fetcherCountryBody_${escHtml(country.country)}">`;
+    for(const cat of country.categories){
+      html+=`<div class="fetcher-category ${catOpen?'open':''}">
+        <div class="fetcher-category-head" onclick="toggleFetcherCategory('${escHtml(country.country)}','${cat.id}')">
+          <div class="fetcher-category-name"><i class="fas ${cat.icon}"></i> ${escHtml(cat.label)}</div>
+          <div class="fetcher-category-toggle" id="fetcherCatToggle_${escHtml(country.country)}_${cat.id}">▾</div>
+        </div>
+        <div class="fetcher-category-body ${catOpen?'':'collapsed'}" id="fetcherCatBody_${escHtml(country.country)}_${cat.id}">`;
+      for(const ch of cat.channels){
+        const checked=selectedChannelUrls.has(ch.url)?'checked':'';
+        html+=`<div class="fetcher-channel">
+          <input type="checkbox" ${checked} onchange="toggleFetcherChannel('${escHtml(ch.url)}',this)">
+          <div class="fetcher-channel-name">${escHtml(ch.name)}</div>
+          <div class="fetcher-channel-url">${escHtml(ch.url)}</div>
+        </div>`;
+      }
+      html+=`</div></div>`;
+    }
+    html+=`</div></div>`;
+  }
+  el.innerHTML=html;
+  updateFetcherLoadBtn();
+}
+
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toggleFetcherCountry(name){
+  const body=document.getElementById('fetcherCountryBody_'+escHtml(name));
+  const toggle=document.getElementById('fetcherCountryToggle_'+escHtml(name));
+  if(!body)return;
+  const collapsed=body.classList.contains('collapsed');
+  body.classList.toggle('collapsed');
+  toggle.textContent=collapsed?'▾':'▸';
+}
+
+function toggleFetcherCategory(country,catId){
+  const body=document.getElementById('fetcherCatBody_'+escHtml(country)+'_'+catId);
+  const toggle=document.getElementById('fetcherCatToggle_'+escHtml(country)+'_'+catId);
+  if(!body)return;
+  const catEl=document.getElementById('fetcherCatBody_'+escHtml(country)+'_'+catId).closest('.fetcher-category');
+  const isOpen=body.classList.contains('open') || !body.classList.contains('collapsed');
+  body.classList.toggle('collapsed');
+  // find the category wrapper
+  const wrapper=body.parentElement;
+  if(wrapper) wrapper.classList.toggle('open');
+  toggle.textContent=isOpen?'▾':'▸';
+}
+
+function toggleFetcherChannel(url,checkbox){
+  if(checkbox.checked) selectedChannelUrls.add(url);
+  else selectedChannelUrls.delete(url);
+  updateFetcherLoadBtn();
+}
+
+function updateFetcherLoadBtn(){
+  const btn=document.getElementById('fetcherLoadBtn');
+  const n=selectedChannelUrls.size;
+  btn.disabled=n===0;
+  btn.innerHTML=n===0?'<i class="fas fa-check"></i> Load Selected':`<i class="fas fa-check"></i> Load ${n} Selected`;
+}
+
+async function loadSelectedChannels(){
+  if(selectedChannelUrls.size===0){ toast('Please select at least one channel.','info'); return; }
+  const sel=fetchedChannels.filter(c=>selectedChannelUrls.has(c.url));
+  const btn=document.getElementById('fetcherLoadBtn');
+  btn.disabled=true; btn.innerHTML='<i class="fas fa-circle-notch fa-spin"></i> Saving…';
+  try{
+    // Save to app's own channel file (localStorage key: customSelectedChannels)
+    const key='customSelectedChannels';
+    const payload={sourceUrl:document.getElementById('fetcherUrlIn').value.trim(),channels:sel,savedAt:Date.now()};
+    localStorage.setItem(key,JSON.stringify(payload));
+
+    // Load into app as active playlist
+    channels=sel.map((c,i)=>({...c,id:i+1,cat:c.cat||'other'}));
+    allParsedChannels=sel.map((c,i)=>({...c,id:i+1}));
+    currentIdx=0;
+    localStorage.setItem('savedChannelIdx',0);
+    document.getElementById('plTabLabel').textContent='Selected Channels';
+    document.getElementById('bnPlaylistLbl').textContent='Selected Channels';
+    activePlId='custom';
+    localStorage.setItem('activePlId','custom');
+    cachedPl['custom']=channels;
+
+    renderAll();
+    closeFetchPage();
+    toast(`${sel.length} channel${sel.length!==1?'s':''} loaded from selection`,'success');
+    if(channels.length) openChannel(0);
+  }catch(e){
+    console.error(e);
+    toast('Failed to load selected channels','error');
+  }finally{
+    btn.disabled=false; btn.innerHTML='<i class="fas fa-check"></i> Load Selected';
+  }
+}
+
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -753,6 +1055,29 @@ async function loadMixed(){
     applyCountryFilter(false); await new Promise(r=>setTimeout(r,60));
   }
   hideProg(); applyCountryFilter(true);
+}
+
+/* Load previously selected channels from app's own channel file */
+function loadCustomSelected(){
+  try{
+    const raw=localStorage.getItem('customSelectedChannels');
+    if(!raw){ toast('No saved selection found.','info'); return; }
+    const payload=JSON.parse(raw);
+    const sel=payload.channels||[];
+    channels=sel.map((c,i)=>({...c,id:i+1,cat:c.cat||'other'}));
+    allParsedChannels=sel.map((c,i)=>({...c,id:i+1}));
+    currentIdx=0;
+    localStorage.setItem('savedChannelIdx',0);
+    document.getElementById('plTabLabel').textContent='Selected Channels';
+    document.getElementById('bnPlaylistLbl').textContent='Selected Channels';
+    cachedPl['custom']=channels;
+    renderAll();
+    toast(`${sel.length} channel${sel.length!==1?'s':''} loaded from saved file`,'info');
+    if(channels.length) openChannel(0);
+  }catch(e){
+    console.error(e);
+    toast('Failed to load saved selection','error');
+  }
 }
 
 /* parseRaw — এখনও custom playlist cache-এর জন্য রাখা হয়েছে */
@@ -1305,7 +1630,9 @@ function jumpToTop(){
   document.getElementById('plTabLabel').textContent=activePlId==='mixed'?'Mixed':(pl?pl.name:'Playlist');
   checkOnboard();
   const sp=playlists.find(p=>p.id===activePlId)||playlists.find(p=>p.id===defaultPlId)||playlists[0];
-  if(activePlId==='mixed') loadMixed(); else fetchPl(sp?.url||DEFAULT_PL.url);
+  if(activePlId==='mixed') loadMixed();
+  else if(activePlId==='custom'){ loadCustomSelected(); }
+  else fetchPl(sp?.url||DEFAULT_PL.url);
   setTimeout(recalcLayout,300);
 })();
 </script>
